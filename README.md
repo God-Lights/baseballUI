@@ -1,6 +1,6 @@
 # baseballUI
 
-야구 전용 안드로이드 홈 (Kotlin + Jetpack Compose). 폰/태블릿 대응, 잠금 없음.
+야구 전용 안드로이드 홈(런처) 앱 (Kotlin + Jetpack Compose). 폰/태블릿 대응, 잠금 없음. 설치 후 홈 버튼 → "항상" 선택으로 기본 홈 지정.
 
 - 상단: 마이팀 경기 (정규=내 팀 / 포스트시즌=포시 경기 / 올스타=올스타전 / 시즌 종료=빈 상태)
 - 중단: KBO 팀 순위 (koreabaseball.com 크롤링, Jsoup, 5분 갱신, 마이팀 하이라이트)
