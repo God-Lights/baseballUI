@@ -8,5 +8,5 @@
 - 레이아웃: 폭 < 600dp 세로 1단, ≥ 600dp 좌우 2단
 
 ## TODO
-- `GameRepository` 실제 구현 (KBO 일정/스코어, 시즌 국면 판별) — 지금은 `DemoGameRepository`
-- 순위 파서는 `table.tData` 기준, 실제 HTML로 검증 필요
+- 인이닝/BSO/베이스 실시간 상세: 일정 API엔 없음 → 시즌 중 게임센터 중계 API 확인 후 `KboGameRepository`에 연결 (지금은 스코어·상태만, 카드 탭하면 KBO 게임센터 중계로 이동)
+- 시즌 중 검증 필요: LIVE 상태 판별(리뷰 링크 없음 + 시작시각 이후), 올스타전 노트 문자열("올스타")

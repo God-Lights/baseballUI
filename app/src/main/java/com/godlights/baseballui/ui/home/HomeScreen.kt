@@ -59,8 +59,15 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
 
 @Composable
 private fun GameCard(s: HomeState, onTeam: (Team) -> Unit, modifier: Modifier) {
+    val ctx = LocalContext.current
+    val relay = s.game?.relayUrl
     Card(
-        modifier, shape = RoundedCornerShape(24.dp),
+        modifier.clip(RoundedCornerShape(24.dp)).then(
+            if (relay != null) Modifier.clickable {
+                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(relay)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            } else Modifier,
+        ),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = BB.Surface),
     ) {
         Column(Modifier.padding(20.dp).fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
@@ -72,9 +79,10 @@ private fun GameCard(s: HomeState, onTeam: (Team) -> Unit, modifier: Modifier) {
             val g = s.game
             if (g == null) EmptyGame(s.phase) else {
                 Scoreboard(g)
-                if (g.status == GameStatus.LIVE) LiveDetail(g)
+                if (g.status == GameStatus.LIVE && g.inning.isNotEmpty()) LiveDetail(g)
                 else Text(
                     when (g.status) {
+                        GameStatus.LIVE -> "경기 진행 중 · ${g.stadium}"
                         GameStatus.SCHEDULED -> "${g.startTime} 시작 · ${g.stadium}"
                         GameStatus.FINAL -> "경기 종료"
                         else -> "경기 취소"

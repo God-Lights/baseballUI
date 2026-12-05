@@ -21,7 +21,7 @@ data class HomeState(
 
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val store = MyTeamStore(app)
-    private val games: GameRepository = DemoGameRepository()   // TODO 실제 소스로 교체
+    private val games: GameRepository = KboGameRepository()
     private val standings = StandingsRepository()
 
     private val _state = MutableStateFlow(HomeState(myTeam = store.get()))
@@ -39,9 +39,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun refreshGame() {
-        val phase = games.phase()
-        val g = games.featuredGame(_state.value.myTeam, phase)
-        _state.update { it.copy(phase = phase, game = g) }
+        // 실패 시 직전 화면 유지
+        games.featured(_state.value.myTeam).onSuccess { f ->
+            _state.update { it.copy(phase = f.phase, game = f.game) }
+        }
     }
 
     private suspend fun refreshStandings() {

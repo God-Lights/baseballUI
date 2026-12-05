@@ -35,6 +35,7 @@ data class Game(
     val stadium: String = "",
     val bases: Triple<Boolean, Boolean, Boolean> = Triple(false, false, false),
     val balls: Int = 0, val strikes: Int = 0, val outs: Int = 0,
+    val relayUrl: String? = null,
 )
 
 data class StandingRow(
