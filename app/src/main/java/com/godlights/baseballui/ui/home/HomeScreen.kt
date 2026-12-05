@@ -41,11 +41,11 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
         Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp)) {
             if (wide) {
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    GameCard(s, vm::setMyTeam, Modifier.weight(1f).fillMaxHeight())
+                    GameCard(s, vm::setMyTeam, Modifier.weight(1f).fillMaxHeight(), fill = true)
                     Standings(s, Modifier.weight(1f).fillMaxHeight())
                 }
             } else {
-                GameCard(s, vm::setMyTeam, Modifier.fillMaxWidth())
+                GameCard(s, vm::setMyTeam, Modifier.fillMaxWidth(), fill = false)
                 Spacer(Modifier.height(12.dp))
                 Standings(s, Modifier.weight(1f).fillMaxWidth())
             }
@@ -58,7 +58,7 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
 // ───────────── 경기 카드 ─────────────
 
 @Composable
-private fun GameCard(s: HomeState, onTeam: (Team) -> Unit, modifier: Modifier) {
+private fun GameCard(s: HomeState, onTeam: (Team) -> Unit, modifier: Modifier, fill: Boolean) {
     val ctx = LocalContext.current
     val relay = s.game?.relayUrl
     Card(
@@ -70,7 +70,11 @@ private fun GameCard(s: HomeState, onTeam: (Team) -> Unit, modifier: Modifier) {
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = BB.Surface),
     ) {
-        Column(Modifier.padding(20.dp).fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
+        // 태블릿(fill)은 카드 높이를 채우고, 폰은 내용만큼만 차지해 순위/런처가 보이게 한다.
+        Column(
+            Modifier.padding(20.dp).then(if (fill) Modifier.fillMaxSize() else Modifier.fillMaxWidth()),
+            verticalArrangement = if (fill) Arrangement.SpaceBetween else Arrangement.spacedBy(20.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 PhaseChip(s.phase, s.game?.label)
                 Spacer(Modifier.weight(1f))
