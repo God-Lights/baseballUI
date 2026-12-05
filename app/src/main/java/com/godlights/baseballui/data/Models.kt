@@ -9,7 +9,7 @@ enum class Team(val short: String, val full: String, val color: Long) {
     SSG("SSG", "SSG 랜더스", 0xFFCE0E2D),
     NC("NC", "NC 다이노스", 0xFF3B7DBE),
     HANWHA("한화", "한화 이글스", 0xFFFF6600),
-    KT("KT", "KT 위즈", 0xFFE0E0E0),
+    KT("KT", "KT 위즈", 0xFF1A1A1A),
     KIWOOM("키움", "키움 히어로즈", 0xFF8A1538);
 
     companion object {

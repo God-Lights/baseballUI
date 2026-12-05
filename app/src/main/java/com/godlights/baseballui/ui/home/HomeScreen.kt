@@ -3,6 +3,7 @@ package com.godlights.baseballui.ui.home
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -69,6 +70,7 @@ private fun GameCard(s: HomeState, onTeam: (Team) -> Unit, modifier: Modifier, f
         ),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = BB.Surface),
+        border = BorderStroke(1.dp, BB.Border),
     ) {
         // 태블릿(fill)은 카드 높이를 채우고, 폰은 내용만큼만 차지해 순위/런처가 보이게 한다.
         Column(
@@ -163,7 +165,7 @@ private fun LiveDetail(g: Game) {
         Diamond(g.bases, Modifier.size(72.dp))
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Bso("B", g.balls, 3, Color(0xFF58C27D))
-            Bso("S", g.strikes, 2, Color(0xFFF2C14E))
+            Bso("S", g.strikes, 2, Color(0xFFE0A800))
             Bso("O", g.outs, 2, BB.Live)
         }
     }
@@ -218,7 +220,11 @@ private fun EmptyGame(phase: SeasonPhase) {
 
 @Composable
 private fun Standings(s: HomeState, modifier: Modifier) {
-    Card(modifier, shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = BB.Surface)) {
+    Card(
+        modifier, shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = BB.Surface),
+        border = BorderStroke(1.dp, BB.Border),
+    ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
             Text("${java.time.Year.now()} 팀 순위", color = BB.Chalk, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
@@ -250,14 +256,20 @@ private fun StandingsRow(cells: List<String>, header: Boolean, mine: Boolean, co
     Row(
         Modifier.fillMaxWidth().padding(vertical = 2.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (mine) (color?.let { Color(it).copy(alpha = 0.22f) } ?: BB.SurfaceHi) else Color.Transparent)
+            .background(
+                when {
+                    header -> BB.Navy
+                    mine -> color?.let { Color(it).copy(alpha = 0.16f) } ?: BB.SurfaceHi
+                    else -> Color.Transparent
+                },
+            )
             .padding(horizontal = 6.dp, vertical = if (header) 4.dp else 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         cells.forEachIndexed { i, t ->
             Text(
                 t, Modifier.weight(weights[i]),
-                color = if (header) BB.Dim else BB.Chalk,
+                color = if (header) Color.White else BB.Chalk,
                 fontSize = if (header) 12.sp else 14.sp,
                 fontWeight = if (mine || i == 1) FontWeight.SemiBold else FontWeight.Normal,
                 textAlign = if (i == 1) TextAlign.Start else TextAlign.Center, maxLines = 1,
