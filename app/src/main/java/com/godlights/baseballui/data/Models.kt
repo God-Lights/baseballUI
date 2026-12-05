@@ -36,6 +36,8 @@ data class Game(
     val bases: Triple<Boolean, Boolean, Boolean> = Triple(false, false, false),
     val balls: Int = 0, val strikes: Int = 0, val outs: Int = 0,
     val relayUrl: String? = null,
+    val batter: String = "", val pitcher: String = "",   // 진행 중일 때 현재 타자/투수
+    val tv: String = "",                                  // 중계 채널
 )
 
 data class StandingRow(

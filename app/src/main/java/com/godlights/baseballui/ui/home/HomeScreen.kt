@@ -30,10 +30,12 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.godlights.baseballui.data.*
+import com.godlights.baseballui.ui.Feature
+import com.godlights.baseballui.ui.FeatureRow
 import com.godlights.baseballui.ui.theme.BB
 
 @Composable
-fun HomeScreen(vm: HomeViewModel = viewModel()) {
+fun HomeScreen(onOpen: (Feature) -> Unit, vm: HomeViewModel = viewModel()) {
     val s by vm.state.collectAsStateWithLifecycle()
     BoxWithConstraints(
         Modifier.fillMaxSize().background(BB.Bg).safeDrawingPadding()
@@ -50,6 +52,8 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
                 Spacer(Modifier.height(12.dp))
                 Standings(s, Modifier.weight(1f).fillMaxWidth())
             }
+            Spacer(Modifier.height(12.dp))
+            FeatureRow(onOpen)
             Spacer(Modifier.height(12.dp))
             WatchBar()
         }
@@ -94,6 +98,10 @@ private fun GameCard(s: HomeState, onTeam: (Team) -> Unit, modifier: Modifier, f
                         else -> "경기 취소"
                     },
                     color = BB.Dim, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
+                )
+                if (g.tv.isNotEmpty()) Text(
+                    "TV  ${g.tv}", color = BB.Dim, fontSize = 12.sp, maxLines = 1,
+                    modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
                 )
             }
         }
@@ -157,6 +165,7 @@ private fun TeamScore(name: String, color: Long?, score: Int, modifier: Modifier
 
 @Composable
 private fun LiveDetail(g: Game) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
     Row(
         Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceEvenly,
@@ -168,6 +177,11 @@ private fun LiveDetail(g: Game) {
             Bso("S", g.strikes, 2, Color(0xFFE0A800))
             Bso("O", g.outs, 2, BB.Live)
         }
+    }
+    if (g.pitcher.isNotEmpty() || g.batter.isNotEmpty()) Text(
+        "투수 ${g.pitcher}  ·  타자 ${g.batter}", color = BB.Dim, fontSize = 14.sp,
+        modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
+    )
     }
 }
 

@@ -28,7 +28,13 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     val state: StateFlow<HomeState> = _state.asStateFlow()
 
     init {
-        viewModelScope.launch { while (true) { refreshGame(); delay(15_000) } }
+        viewModelScope.launch {
+            while (true) {
+                refreshGame()
+                // 진행 중이면 10초, 아니면 1분 간격
+                delay(if (_state.value.game?.status == GameStatus.LIVE) 10_000 else 60_000)
+            }
+        }
         viewModelScope.launch { while (true) { refreshStandings(); delay(300_000) } }
     }
 
